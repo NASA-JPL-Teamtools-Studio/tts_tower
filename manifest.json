@@ -1,4 +1,9 @@
 {
+  "main": {
+    "published": "2026-12-10",
+    "ref": "main",
+    "type": "branch"
+  },
   "muszynsk-tts_tower-ci-docs": {
     "published": "2026-12-10",
     "ref": "muszynsk/tts_tower-ci-docs",
