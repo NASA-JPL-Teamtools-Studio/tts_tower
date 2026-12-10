@@ -240,7 +240,7 @@ class TestTower(unittest.TestCase):
 
         self.tower.write_reports('output.html', 'Test Report')
 
-        raw_data = mock_rr_cont.call_args.kwargs['raw_data']
+        raw_data = mock_rr_cont.call_args[1]['raw_data']
         status_by_rule_id = {row['Rule ID']: row['Status'] for row in raw_data}
 
         self.assertEqual(status_by_rule_id['RULE-COVERED'], 'VIOLATING')
