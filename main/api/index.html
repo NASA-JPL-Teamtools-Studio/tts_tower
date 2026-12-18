@@ -1,0 +1,3773 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>API reference - tts_tower</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "API reference";
+        var mkdocs_page_input_path = "api.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+<meta name="tts-page-url" content="api/"></head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> tts_tower
+        </a>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">API reference</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#tower">tower</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.tower">tower</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.tower.Tower">Tower</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.tower.Tower.__init__">__init__</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.tower.Tower.add_checker">add_checker</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.tower.Tower.add_input_client">add_input_client</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.tower.Tower.build_rule_metadata">build_rule_metadata</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.tower.Tower.consolidate_and_verify">consolidate_and_verify</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.tower.Tower.initialize_and_populate_clients">initialize_and_populate_clients</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.tower.Tower.run">run</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.tower.Tower.write_reports">write_reports</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#exceptions">exceptions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.exceptions">exceptions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.exceptions.CheckerStepFailure">CheckerStepFailure</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.exceptions.TowerException">TowerException</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#util">util</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.util">util</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.util.AccessEnum">AccessEnum</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.util.AccessEnum.get">get</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.util.as_list">as_list</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.util.reverse_dict_order">reverse_dict_order</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.util.reverse_prio_dict_merge">reverse_prio_dict_merge</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#split_logging">split_logging</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.split_logging">split_logging</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.split_logging.ColorFormatter">ColorFormatter</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.split_logging.ColorFormatter.format">format</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.split_logging.clear_handlers_by_type">clear_handlers_by_type</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.split_logging.create_logger">create_logger</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.split_logging.log_to_file">log_to_file</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.split_logging.stdout_simple_format">stdout_simple_format</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#checker_base">checker_base</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.checkers.checker_base">checker_base</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.checkers.checker_base.CheckerBase">CheckerBase</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.checkers.checker_base.CheckerBase.FR_IDS">FR_IDS</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.checkers.checker_base.CheckerBase.INPUTS">INPUTS</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.checkers.checker_base.CheckerBase.check_complete">check_complete</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.checkers.checker_base.CheckerBase.do_rulecheck">do_rulecheck</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.checkers.checker_base.CheckerBase.flag_all_error">flag_all_error</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.checkers.checker_base.CheckerBase.get_rule">get_rule</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.checkers.checker_base.CheckerBase.yield_rules">yield_rules</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#checker_manager">checker_manager</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.checkers.checker_manager">checker_manager</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.checkers.checker_manager.CheckerManager">CheckerManager</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.checkers.checker_manager.CheckerManager.do_all_checks">do_all_checks</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.checkers.checker_manager.CheckerManager.get_all_rule_results">get_all_rule_results</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.checkers.checker_manager.CheckerManager.set_rule_status_enum">set_rule_status_enum</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.checkers.checker_manager.log_checker_exception">log_checker_exception</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#util_1">util</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.checkers.util">util</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.checkers.util.load_checkers">load_checkers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#input_client">input_client</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.inputs.input_client">input_client</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.inputs.input_client.FailedClient">FailedClient</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.inputs.input_client.IC_STATE">IC_STATE</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.inputs.input_client.InputClient">InputClient</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_client.InputClient.__set_state">__set_state</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_client.InputClient.__setattr__">__setattr__</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_client.InputClient.get_state">get_state</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_client.InputClient.populate">populate</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#input_manager">input_manager</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.inputs.input_manager">input_manager</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.inputs.input_manager.InputManager">InputManager</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_manager.InputManager.__enter__">__enter__</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_manager.InputManager.__exit__">__exit__</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_manager.InputManager.add_client">add_client</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_manager.InputManager.add_state">add_state</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_manager.InputManager.get">get</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_manager.InputManager.get_run_info">get_run_info</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_manager.InputManager.has_input">has_input</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_manager.InputManager.iter_all_clients">iter_all_clients</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_manager.InputManager.populate_all_clients">populate_all_clients</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.inputs.input_manager.input_get">input_get</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_tower.inputs.input_manager.input_get.__init__">__init__</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.inputs.input_manager.log_step_exception">log_step_exception</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#state">state</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.inputs.state">state</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.inputs.state.StateClient">StateClient</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#base">base</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.report.sections.base">base</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#run_summary_table">run_summary_table</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_tower.report.sections.run_summary_table">run_summary_table</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">tts_tower</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">API reference</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="api-reference">API reference</h1>
+<h2 id="tower">tower</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.tower"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.tower.Tower" class="doc doc-heading">
+            <code>Tower</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="abc.ABC">ABC</span></code></p>
+
+
+
+        <p>Abstract Base Class acting as the primary orchestrator for the Tower rule-checking process.</p>
+<p>This class manages the lifecycle of a rule check run, including:
+1. Registering and initializing Input Clients.
+2. Registering and loading Checker modules.
+3. Executing checks via the CheckerManager.
+4. Consolidating and verifying results against a Rule Dictionary.
+5. Generating standardized HTML reports.</p>
+<p>Subclasses must define the specific Rule enums (<code>RULE_MATURITY</code>, <code>RULE_STATUS</code>, <code>RULE_CRITICALITY</code>)
+and implement the <code>build_rule_metadata</code> method.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.tower.Tower.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Initializes the Tower instance with empty lists for input clients and checkers.</p>
+<p><code>self.applicable_rules</code> defaults to <code>['.*']</code>, meaning every rule in the
+rule dictionary is considered in scope for this run. Set it to a narrower list
+of regex patterns (e.g. <code>['RAD-.*']</code>, or an exact list of rule IDs) before
+calling <code>run()</code> to mark any rule outside that scope as <code>NA</code> (instead of
+<code>Pending</code>) if it never receives a result from any registered checker. This
+never overrides a rule that a checker <em>did</em> produce a real result for -- it
+only relabels the fallback bucket for rules with zero checker-produced results.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.tower.Tower.add_checker" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">add_checker</span><span class="p">(</span><span class="n">checker</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Registers a source module path containing checkers to be loaded.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>checker</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Python dot-path to the module containing CheckerBase implementations (e.g., 'my_project.checkers.sys_checkers').</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.tower.Tower.add_input_client" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">add_input_client</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="bp">cls</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{})</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Registers an InputClient definition to be initialized during the run setup.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Unique identifier for the input client.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>cls</code></b>
+                  (<code>Type[InputClient]</code>)
+              –
+              <div class="doc-md-description">
+                <p>The InputClient class (not an instance) to be instantiated.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>args</code></b>
+                  (<code><span title="list">list</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>List of positional arguments to pass to the client's <code>__init__</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>kwargs</code></b>
+                  (<code>(<span title="dict">dict</span>, optional)</code>, default:
+                      <code>{}</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Dictionary of keyword arguments to pass to the client's <code>__init__</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.tower.Tower.build_rule_metadata" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">build_rule_metadata</span><span class="p">(</span><span class="n">dictionary_record</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Abstract method to construct the metadata dictionary for a specific rule.</p>
+<p>This dictionary is displayed in the expandable detail section of the HTML report.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>dictionary_record</code></b>
+                  (<code>Any</code>)
+              –
+              <div class="doc-md-description">
+                <p>The rule definition object from the dictionary (or None if User defined).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>dict</code>
+              –
+              <div class="doc-md-description">
+                <p>A dictionary of key-value pairs to display as metadata.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.tower.Tower.consolidate_and_verify" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">consolidate_and_verify</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Aggregates results from all checkers, handles deleted rules, and verifies version consistency.</p>
+<p>This method:
+1. Retrieves the official rule dictionary.
+2. Identifies rules marked 'DELETED' in the dictionary that weren't checked and adds a placeholder result.
+3. Consolidates multiple results for the same rule ID (merging dispositions/status).
+4. Verifies that the revision checked matches the revision in the dictionary.
+5. Populates <code>self.verified_rr</code>, <code>self.nonmatching_rr</code>, and <code>self.bad_version_rr</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.tower.Tower.initialize_and_populate_clients" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">initialize_and_populate_clients</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Instantiates the InputManager context, registers all added clients, and executes population.</p>
+<p>This sets <code>self.icm</code> to the populated InputManager instance.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.tower.Tower.run" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">run</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Main execution entry point for the Tower process.</p>
+<ol>
+<li>Initializes run information (timestamps, input client metadata).</li>
+<li>Loads checker classes from registered modules.</li>
+<li>Initializes the CheckerManager and runs all checks against the input manager.</li>
+<li>Retrieves the rule dictionary and consolidates results.</li>
+</ol>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.tower.Tower.write_reports" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">write_reports</span><span class="p">(</span><span class="n">html_fname</span><span class="p">,</span> <span class="n">html_report_name</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Compiles and writes the HTML summary report to a file.</p>
+<p>This method aggregates verified rule results, pending rules, and custom report components
+into a structured HTML document using <code>HtmlCompiler</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>html_fname</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The file path where the HTML report will be written.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>html_report_name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The display title used within the report header.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="exceptions">exceptions</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.exceptions"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.exceptions.CheckerStepFailure" class="doc doc-heading">
+            <code>CheckerStepFailure</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="TowerException (tts_tower.exceptions.TowerException)" href="#tts_tower.exceptions.TowerException">TowerException</a></code></p>
+
+
+
+        <p>Exception raised when a specific step within a Checker fails.</p>
+<p>This indicates that a discrete logical step within a checker could not be
+completed, typically due to missing data or calculation errors, without
+necessarily crashing the entire application.</p>
+
+
+
+
+
+
+
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.exceptions.TowerException" class="doc doc-heading">
+            <code>TowerException</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>Base exception class for all Tower-related errors.</p>
+<p>All custom exceptions in the Tower library should inherit from this class
+to allow for coarse-grained error handling of library-specific issues.</p>
+
+
+
+
+
+
+
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="util">util</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.util"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.util.AccessEnum" class="doc doc-heading">
+            <code>AccessEnum</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="enum.Enum">Enum</span></code></p>
+
+
+
+        <p>An enhanced Enum class that provides a flexible lookup method.</p>
+<p>This class adds a <code>get</code> method to retrieving enum members by instance, 
+value, or name (string). This is useful when processing inputs that might 
+be the Enum object itself, its database value, or its string representation.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.util.AccessEnum.get" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Retrieves an enum member by instance, value, or name.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>x</code></b>
+                  (<code>Any</code>)
+              –
+              <div class="doc-md-description">
+                <p>The key to look up. Can be an instance of the enum, a valid value, or a string name.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>strict</code></b>
+                  (<code>(<span title="bool">bool</span>, optional)</code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>If True, raises a KeyError on failure. If False, returns None (implicit).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>AccessEnum</code>
+              –
+              <div class="doc-md-description">
+                <p>The matching Enum member.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>KeyError</code>
+              –
+              <div class="doc-md-description">
+                <p>If <code>strict</code> is True and no matching member is found.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_tower.util.as_list" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">as_list</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Coerces a given input into a list.</p>
+<ul>
+<li>Lists remain lists.</li>
+<li>Strings and Dicts are wrapped in a single-element list (to prevent character/key iteration).</li>
+<li>Iterables (other than str/dict) are converted to lists.</li>
+<li>Scalars are wrapped in a single-element list.</li>
+</ul>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>x</code></b>
+                  (<code>Any</code>)
+              –
+              <div class="doc-md-description">
+                <p>The input to coerce.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>list</code>
+              –
+              <div class="doc-md-description">
+                <p>A list containing the input elements.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_tower.util.reverse_dict_order" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">reverse_dict_order</span><span class="p">(</span><span class="n">d</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Returns a new dictionary with the keys in reverse insertion order.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>d</code></b>
+                  (<code><span title="dict">dict</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The source dictionary.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>dict</code>
+              –
+              <div class="doc-md-description">
+                <p>A new dictionary with keys reversed.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_tower.util.reverse_prio_dict_merge" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">reverse_prio_dict_merge</span><span class="p">(</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Merges two dictionaries while prioritizing the order of keys from the first dictionary.</p>
+<p>This is often used to ensure specific keys appear at the top of a dictionary 
+(e.g., for report ordering) by reversing, merging, and reversing back.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>d1</code></b>
+                  (<code><span title="dict">dict</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The dictionary whose key order takes priority (usually defaults/header info).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>d2</code></b>
+                  (<code><span title="dict">dict</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The dictionary containing additional data.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>dict</code>
+              –
+              <div class="doc-md-description">
+                <p>A merged dictionary with <code>d1</code> keys appearing first.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="split_logging">split_logging</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.split_logging"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.split_logging.ColorFormatter" class="doc doc-heading">
+            <code>ColorFormatter</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="logging.Formatter">Formatter</span></code></p>
+
+
+
+        <p>Custom logging formatter that injects ANSI color codes based on log severity.</p>
+<p>This formatter is primarily intended for console/stdout usage to improve
+readability of logs during development.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.split_logging.ColorFormatter.format" class="doc doc-heading">
+            <code class="highlight language-python"><span class="nb">format</span><span class="p">(</span><span class="n">record</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Formats the log record, prepending color codes to the level name and 
+line number.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>record</code></b>
+                  (<code><span title="logging.LogRecord">LogRecord</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The log record to format.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>str</code>
+              –
+              <div class="doc-md-description">
+                <p>The formatted log string.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_tower.split_logging.clear_handlers_by_type" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">clear_handlers_by_type</span><span class="p">(</span><span class="n">handler_type</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Removes all handlers of a specific type from the root logger.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>handler_type</code></b>
+                  (<code>Type[<span title="logging.Handler">Handler</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>The class of handler to remove (e.g., <code>logging.FileHandler</code>).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_tower.split_logging.create_logger" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">create_logger</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Factory function to retrieve a logger instance.</p>
+<p>This is the standard entry point for modules to get their logger. It ensures
+that loggers are correctly associated with the application's logging hierarchy.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The name of the logger (typically <code>__name__</code>).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>logging.Logger</code>
+              –
+              <div class="doc-md-description">
+                <p>A logger instance configured for the application.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_tower.split_logging.log_to_file" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">log_to_file</span><span class="p">(</span><span class="n">logfile</span><span class="p">,</span> <span class="n">clear_previous_files</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">tmpdir_fallback</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Configures the logger to output to a specified file.</p>
+<p>This function adds a FileHandler to the root logger. It attempts to write 
+to the requested path, but can fallback to the system temporary directory 
+if the requested path is not writable.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>logfile</code></b>
+                  (<code><span title="str">str</span> | Path</code>)
+              –
+              <div class="doc-md-description">
+                <p>The desired path for the log file.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>clear_previous_files</code></b>
+                  (<code>(<span title="bool">bool</span>, optional)</code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>If True, removes existing FileHandlers before adding the new one.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>tmpdir_fallback</code></b>
+                  (<code>(<span title="bool">bool</span>, optional)</code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>If True, falls back to the system temp directory if <code>logfile</code> is unwritable.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>Exception</code>
+              –
+              <div class="doc-md-description">
+                <p>If <code>logfile</code> is not a string or Path object.</p>
+              </div>
+            </li>
+            <li>
+                  <code>PermissionError</code>
+              –
+              <div class="doc-md-description">
+                <p>If the file cannot be written and fallback is disabled.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_tower.split_logging.stdout_simple_format" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">stdout_simple_format</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Reconfigures the stdout stream handler to use the simplified formatter.</p>
+<p>This is useful for unit tests or CLI output where timestamps and module paths
+add too much noise.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="checker_base">checker_base</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.checkers.checker_base"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.checkers.checker_base.CheckerBase" class="doc doc-heading">
+            <code>CheckerBase</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="abc.ABC">ABC</span></code></p>
+
+
+
+        <p>Abstract Base Class for all Tower Checkers.</p>
+<p>This class provides the standard interface for defining flight rule logic.
+It handles the initialization of <code>RuleResults</code> objects based on the
+defined <code>FR_IDS</code> and manages the execution lifecycle of the check.</p>
+<p>These properties and methods must implement:
+* <code>FR_IDS</code>
+* <code>INPUTS</code>
+* <code>_impl_init</code>
+* <code>_impl_do_rulecheck</code></p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_tower.checkers.checker_base.CheckerBase.FR_IDS" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">FR_IDS</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>List of tuples identifying all of the Rules checked by this checker.</p>
+<p>Each entry should be of the form: ("FOO-1234", 56789)</p>
+<p>Where:
+* "FOO-1234" is the  Rule ID
+* 56789 is the latest approved revision number</p>
+<p>Note that this is called FR_IDS because it was originally written with 
+Flight Rules in mind, but it is flexible enough to be any kind of rule.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tts_tower.checkers.checker_base.CheckerBase.INPUTS" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">INPUTS</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>List of tuples identifying all of the InputClients that this checker accepts.</p>
+<p>Must be in the order the inputs are accepted in <strong>init</strong>.</p>
+<p>Each entry should be of the form: ("input_name", bool)</p>
+<p>Where:
+* "input_name" is the name of the InputClient previously supplied to the InputManager
+* <code>True</code> means the checker <strong>requires</strong> the input
+* <code>False</code> means the checker will accept <code>None</code> if it's not available</p>
+<p>Init method sets up the <code>RuleResults</code> containers for every Flight Rule ID defined in <code>FR_IDS</code>.
+If multiple rules are defined, <code>self.rule</code> becomes a dictionary mapping IDs to results.
+If a single rule is defined, <code>self.rule</code> is the direct <code>RuleResults</code> object.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.checkers.checker_base.CheckerBase.check_complete" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">check_complete</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check if the rule check has successfully completed.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>bool</code>
+              –
+              <div class="doc-md-description">
+                <p>True if checks are complete, False otherwise.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.checkers.checker_base.CheckerBase.do_rulecheck" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">do_rulecheck</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Execute the rule checking logic.</p>
+<p>This wrapper ensures that the check is only run once. It delegates the actual
+initialization and checking logic to <code>_impl_init</code> and <code>_impl_do_rulecheck</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>args</code></b>
+              –
+              <div class="doc-md-description">
+                <p>Variable length argument list containing the inputs requested in <code>INPUTS</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>Exception</code>
+              –
+              <div class="doc-md-description">
+                <p>If the checker has already completed its checks.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.checkers.checker_base.CheckerBase.flag_all_error" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">flag_all_error</span><span class="p">(</span><span class="n">message</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Sets the status of all associated rules to 'ERROR' with a provided message.</p>
+<p>This is typically used when required inputs are missing or malformed, preventing
+the actual logic from running.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>message</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The error message to attach to the rule dispositions.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.checkers.checker_base.CheckerBase.get_rule" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_rule</span><span class="p">(</span><span class="n">rule_id</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Retrieve a specific RuleResults object by its Flight Rule ID.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>rule_id</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The unique identifier of the flight rule.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>RuleResults</code>
+              –
+              <div class="doc-md-description">
+                <p>The requested RuleResults object.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>ValueError</code>
+              –
+              <div class="doc-md-description">
+                <p>If the checker does not manage the specified rule ID.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.checkers.checker_base.CheckerBase.yield_rules" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">yield_rules</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Generator yielding all RuleResult objects managed by this checker.</p>
+<p>:yield: RuleResults object.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="checker_manager">checker_manager</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.checkers.checker_manager"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.checkers.checker_manager.CheckerManager" class="doc doc-heading">
+            <code>CheckerManager</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Manager class responsible for instantiating, configuring, and executing a collection of Checkers.</p>
+<p>This class handles the retrieval of required inputs for each checker from the InputManager,
+executes the checks safely (catching exceptions per checker), and aggregates the final results.</p>
+<p>Initializes the manager and instantiates the provided checker classes.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>checkers</code></b>
+                  (<code><span title="list">list</span>[Type[<a class="autorefs autorefs-internal" title="CheckerBase (tts_tower.checkers.checker_base.CheckerBase)" href="#tts_tower.checkers.checker_base.CheckerBase">CheckerBase</a>]]</code>)
+              –
+              <div class="doc-md-description">
+                <p>A list of CheckerBase subclasses to be managed.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.checkers.checker_manager.CheckerManager.do_all_checks" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">do_all_checks</span><span class="p">(</span><span class="n">icm</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Executes the rule check logic for all managed checkers.</p>
+<p>For each checker:
+1. Identifies required inputs defined in <code>checker.INPUTS</code>.
+2. Retrieves those inputs from the InputManager (<code>icm</code>).
+3. Verifies inputs are present and not in a Failed state.
+4. Calls <code>checker.do_rulecheck()</code> with the retrieved inputs.
+5. Catches and logs any exceptions causing a checker to fail, ensuring other checkers proceed.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>icm</code></b>
+                  (<code>InputManager</code>)
+              –
+              <div class="doc-md-description">
+                <p>The populated InputManager instance containing data for checks.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.checkers.checker_manager.CheckerManager.get_all_rule_results" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_all_rule_results</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Aggregates the RuleResult objects from all checkers that successfully completed.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>list[RuleResults]</code>
+              –
+              <div class="doc-md-description">
+                <p>A flat list of RuleResult objects from all complete checkers.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.checkers.checker_manager.CheckerManager.set_rule_status_enum" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">set_rule_status_enum</span><span class="p">(</span><span class="n">rule_status_enum_class</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Propagates the specific Rule Status Enum to all managed checkers and their rules.</p>
+<p>This sets the initial status of all rules to <code>PENDING</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>rule_status_enum_class</code></b>
+                  (<code>EnumMeta</code>)
+              –
+              <div class="doc-md-description">
+                <p>The Enum class defining valid rule statuses (e.g., PASSED, VIOLATING).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_tower.checkers.checker_manager.log_checker_exception" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">log_checker_exception</span><span class="p">(</span><span class="n">classname</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">tb</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Helper function to standardize logging for exceptions raised within a Checker.</p>
+<p>Logs a warning with the exception type and arguments, and a condensed traceback.
+Also logs the full traceback to debug.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>classname</code></b>
+                  (<code><span title="type">type</span> | <span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The class object or name of the Checker where the exception occurred.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>e</code></b>
+                  (<code><span title="Exception">Exception</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The exception instance caught.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>tb</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>A formatted traceback string identifying the location of the error.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="util_1">util</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.checkers.util"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_tower.checkers.util.load_checkers" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">load_checkers</span><span class="p">(</span><span class="o">*</span><span class="n">source_dirs</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Dynamically imports and retrieves Checker classes from specified module paths.</p>
+<p>This function iterates through the provided source directory dot-paths, imports
+the corresponding modules, and inspects their members to gather all classes
+that inherit from <code>CheckerBase</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>source_dirs</code></b>
+                  (<code><span title="str">str</span></code>, default:
+                      <code>()</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Variable length argument list of Python dot-paths to modules (e.g., 'my_project.checkers').</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>list</code>
+              –
+              <div class="doc-md-description">
+                <p>A list of discovered Checker class objects (not instances).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="input_client">input_client</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.inputs.input_client"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.inputs.input_client.FailedClient" class="doc doc-heading">
+            <code>FailedClient</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="InputClient (tts_tower.inputs.input_client.InputClient)" href="#tts_tower.inputs.input_client.InputClient">InputClient</a></code></p>
+
+
+
+        <p>Dummy class that higher-level processes can use to clearly identify Inputs which are not available</p>
+<p>Initializes the FailedClient with error details.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+              –
+              <div class="doc-md-description">
+                <p>The name of the client that failed.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>exception</code></b>
+              –
+              <div class="doc-md-description">
+                <p>The exception that caused the failure.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.inputs.input_client.IC_STATE" class="doc doc-heading">
+            <code>IC_STATE</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="enum.IntEnum">IntEnum</span></code></p>
+
+
+
+        <p>Enumeration defining the lifecycle states of an InputClient.</p>
+<p>Attributes:
+    ERROR: Indicates an error occurred during initialization or population.
+    INIT_START: Indicates initialization has started.
+    INIT_END: Indicates initialization has completed successfully.
+    POP_START: Indicates population has started.
+    POP_END: Indicates population has completed successfully.
+    UNLOCKED: Indicates the client is explicitly unlocked for attribute modification.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.inputs.input_client.InputClient" class="doc doc-heading">
+            <code>InputClient</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="abc.ABC">ABC</span></code></p>
+
+
+
+        <p>Basic structure for Inputs to the Rulechecking process
+Defines a couple of interfaces used by the InputManager to structure input population and supply to checkers</p>
+<p>The init method sets the initial state to INIT_START, identifies any dependencies
+(other InputClients) passed in args or kwargs, calls the concrete implementation's
+_impl_init, and updates the state to INIT_END upon success.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>args</code></b>
+              –
+              <div class="doc-md-description">
+                <p>Positional arguments passed to _impl_init. Any InputClient instances are tracked as sub-clients.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>kwargs</code></b>
+              –
+              <div class="doc-md-description">
+                <p>Keyword arguments passed to _impl_init. Any InputClient values are tracked as sub-clients.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_client.InputClient.__set_state" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__set_state</span><span class="p">(</span><span class="n">state</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Internal method to update the client's state.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>state</code></b>
+              –
+              <div class="doc-md-description">
+                <p>The new state (must be an IC_STATE enum).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>TypeError</code>
+              –
+              <div class="doc-md-description">
+                <p>If state is not an instance of IC_STATE.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_client.InputClient.__setattr__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__setattr__</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Sets an attribute on the client instance with state-based locking.</p>
+<p>Attributes can only be modified when the client is in INIT_START, POP_START, or UNLOCKED states.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>key</code></b>
+              –
+              <div class="doc-md-description">
+                <p>The name of the attribute.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>value</code></b>
+              –
+              <div class="doc-md-description">
+                <p>The value to set.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>AttributeError</code>
+              –
+              <div class="doc-md-description">
+                <p>If the client is in a locked state (e.g., INIT_END, POP_END).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_client.InputClient.get_state" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_state</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Retrieves the current lifecycle state of the client.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              –
+              <div class="doc-md-description">
+                <p>The current IC_STATE.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_client.InputClient.populate" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">populate</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>To be called by InputManager. Takes no input, input should be managed and validated during Init</p>
+<p>This method transitions the state to POP_START, checks for failed sub-clients,
+calls the concrete _impl_populate method, and finally transitions to POP_END.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="input_manager">input_manager</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.inputs.input_manager"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.inputs.input_manager.InputManager" class="doc doc-heading">
+            <code>InputManager</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Primary manager of all Inputs to the Rulechecking process.</p>
+<p>Handles initializing, populating, and distributing Inputs to any Checkers that request them.
+Contains exception handling to catch and prevent Exceptions from bringing down the whole script.</p>
+<p>Manager is set to read-only by default</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_manager.InputManager.__enter__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__enter__</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Enters the context manager, enabling write access for adding clients.
+Resets the internal client registry.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>InputManager</code>
+              –
+              <div class="doc-md-description">
+                <p>The active InputManager instance.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_manager.InputManager.__exit__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__exit__</span><span class="p">(</span><span class="o">*</span><span class="n">argv</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Exits the context manager, locking write access.
+Logs a summary of successful and failed client additions.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>argv</code></b>
+              –
+              <div class="doc-md-description">
+                <p>Variable arguments containing exception information (type, value, traceback) if one occurred.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>kwargs</code></b>
+              –
+              <div class="doc-md-description">
+                <p>Keyword arguments (unused).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_manager.InputManager.add_client" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">add_client</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">cls_const</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs_dict</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Add a new InputClient with all associated logic.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Unique identifier for the input client.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>cls_const</code></b>
+                  (<code><span title="type">type</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The InputClient class (not an instance) to be instantiated.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>args</code></b>
+                  (<code><span title="list">list</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>List of positional arguments to pass to the client's <code>__init__</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>kwargs_dict</code></b>
+                  (<code>(<span title="dict">dict</span>, optional)</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Dictionary of keyword arguments to pass to the client's <code>__init__</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_manager.InputManager.add_state" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">add_state</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Add a simple state value (StateClient) to the Inputs list.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Unique identifier for the state.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>value</code></b>
+                  (<code>Any</code>)
+              –
+              <div class="doc-md-description">
+                <p>The value to be stored in the state.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_manager.InputManager.get" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check if this manager has a particular Input (or State) by name and return if it does.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The name of the input to retrieve.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>InputClient</code>
+              –
+              <div class="doc-md-description">
+                <p>The requested InputClient instance.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>ValueError</code>
+              –
+              <div class="doc-md-description">
+                <p>If no Input Client with the specified name is found.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_manager.InputManager.get_run_info" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_run_info</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Aggregates run information (metadata) from all registered input clients.</p>
+<p>Merges dictionaries returned by each client's <code>_get_run_info</code> method.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>dict</code>
+              –
+              <div class="doc-md-description">
+                <p>A dictionary containing merged run information from all clients.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_manager.InputManager.has_input" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">has_input</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Basic check whether a particular Input (or State) has been added with a specific name.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The name of the input to check.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>bool</code>
+              –
+              <div class="doc-md-description">
+                <p>True if the input exists, False otherwise.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_manager.InputManager.iter_all_clients" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">iter_all_clients</span><span class="p">(</span><span class="n">skip_failed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Provide a generator for Inputs (or States), optionally skipping Failed clients.</p>
+<p>:yield: A tuple containing the client name and the client instance.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>skip_failed</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>False</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>If True, skips clients that failed to initialize or populate. Defaults to False.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_manager.InputManager.populate_all_clients" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">populate_all_clients</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run population routines for all InputClients safely.</p>
+<p>Catches exceptions during population, logs them, and replaces the client with a FailedClient.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.inputs.input_manager.input_get" class="doc doc-heading">
+            <code>input_get</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Simple wrapper class to identify InputClient names to pass as input to other InputClients</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_tower.inputs.input_manager.input_get.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Initializes the wrapper with the name of the dependent client.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The name of the InputClient to retrieve data from.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_tower.inputs.input_manager.log_step_exception" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">log_step_exception</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Logs an exception that occurred during a specific step of an InputClient's lifecycle.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The identifier of the InputClient.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>step</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The lifecycle step where the error occurred (e.g., 'initialization', 'population').</p>
+              </div>
+            </li>
+            <li>
+              <b><code>e</code></b>
+                  (<code><span title="Exception">Exception</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The exception instance caught.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="state">state</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.inputs.state"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_tower.inputs.state.StateClient" class="doc doc-heading">
+            <code>StateClient</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="InputClient (tts_tower.inputs.input_client.InputClient)" href="#tts_tower.inputs.input_client.InputClient">InputClient</a></code></p>
+
+
+
+        <p>A simple InputClient implementation designed to hold a static state or configuration value.</p>
+<p>This client allows for the injection of known variables, environment flags, or 
+run-specific parameters into the InputManager context, making them available 
+to checkers and reports without requiring external data fetching.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="base">base</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.report.sections.base"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="run_summary_table">run_summary_table</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_tower.report.sections.run_summary_table"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div><hr />
+<p><a href="https://github.com/NASA-JPL-Teamtools-Studio/tts_tower/blob/main/docs/api.md" target="_blank" rel="noopener noreferrer">Edit/Comment on GitHub</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="Home"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+<style>
+.tts-version-selector { margin: 0.75em 0.809em; }
+.tts-version-selector label { display: block; font-size: 80%; color: #d9d9d9; margin-bottom: 0.25em; }
+.tts-version-selector select { width: 100%; }
+</style>
+<script>
+(function () {
+  var meta = document.querySelector('meta[name="tts-page-url"]');
+  var mount = document.querySelector('.wy-side-nav-search');
+  if (!meta || !mount || typeof fetch !== 'function') return;
+  var pageUrl = meta.getAttribute('content');
+  var path = window.location.pathname;
+  if (pageUrl && path.slice(-pageUrl.length) !== pageUrl) return;
+  var refBase = pageUrl ? path.slice(0, path.length - pageUrl.length) : path;
+  var parts = refBase.replace(/\/$/, '').split('/');
+  var currentFolder = parts.pop();
+  var rootUrl = parts.join('/') + '/';
+
+  fetch(rootUrl + 'manifest.json').then(function (response) {
+    if (!response.ok) throw new Error('no manifest');
+    return response.json();
+  }).then(function (manifest) {
+    var folders = Object.keys(manifest).sort(function (a, b) {
+      return manifest[a].ref.localeCompare(manifest[b].ref);
+    });
+    if (folders.indexOf(currentFolder) === -1) return;
+
+    var wrapper = document.createElement('div');
+    wrapper.className = 'tts-version-selector';
+    var label = document.createElement('label');
+    label.textContent = "Version";
+    var select = document.createElement('select');
+    select.setAttribute('aria-label', "Version");
+    folders.forEach(function (folder) {
+      var option = document.createElement('option');
+      option.value = folder;
+      option.textContent = manifest[folder].ref;
+      option.selected = folder === currentFolder;
+      select.appendChild(option);
+    });
+    select.addEventListener('change', function () {
+      var folder = select.value;
+      var indexUrl = rootUrl + folder + '/';
+      var target = indexUrl + pageUrl;
+      fetch(target, { method: 'HEAD' }).then(function (response) {
+        window.location.href = response.ok ? target : indexUrl;
+      }, function () {
+        window.location.href = indexUrl;
+      });
+    });
+    wrapper.appendChild(label);
+    wrapper.appendChild(select);
+    mount.appendChild(wrapper);
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+generated_at: '2026-12-14T22:47:01.892074'
+gumball: BLACKRED
+severity_counts:
+  critical: 26
+  high: 214
+  low: 28
+  moderate: 159
+  unknown: 1
+total_vulnerabilities: 428
